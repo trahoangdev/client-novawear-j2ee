@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 import ProductCard from "@/components/ProductCard";
 import { products, categories } from "@/data/products";
 
@@ -9,47 +8,28 @@ const Index = () => {
   const newArrivals = products.slice(0, 6);
 
   return (
-    <div className="animate-fade-in">
+    <div>
       {/* Hero Section */}
       <section className="bg-secondary">
         <div className="container-shop py-12 md:py-20">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-6">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
-              >
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 Find Clothes That Match Your Style
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-muted-foreground text-lg max-w-md"
-              >
+              </h1>
+              <p className="text-muted-foreground text-lg max-w-md">
                 Browse through our diverse range of meticulously crafted garments,
                 designed to bring out your individuality.
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
+              </p>
+              <div>
                 <Link to="/products" className="btn-primary inline-flex items-center gap-2">
                   Shop Now
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              </motion.div>
+              </div>
 
               {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="flex gap-8 pt-6"
-              >
+              <div className="flex gap-8 pt-6">
                 <div>
                   <p className="text-2xl md:text-3xl font-bold">200+</p>
                   <p className="text-sm text-muted-foreground">International Brands</p>
@@ -62,16 +42,11 @@ const Index = () => {
                   <p className="text-2xl md:text-3xl font-bold">30,000+</p>
                   <p className="text-sm text-muted-foreground">Happy Customers</p>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             {/* Hero Image */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
-              className="relative"
-            >
+            <div className="relative">
               <div className="aspect-[4/5] bg-muted rounded-2xl overflow-hidden">
                 <img
                   src={products[0].image}
@@ -79,26 +54,29 @@ const Index = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Brand Marquee */}
-      <section className="bg-foreground text-background py-4 overflow-hidden">
-        <div className="relative flex overflow-hidden">
-          <div className="flex shrink-0 animate-marquee">
-            {["VERSACE", "ZARA", "GUCCI", "PRADA", "Calvin Klein"].map((brand, i) => (
-              <span key={i} className="text-xl md:text-2xl font-bold opacity-80 px-8 whitespace-nowrap">
-                {brand}
-              </span>
-            ))}
-          </div>
-          <div className="flex shrink-0 animate-marquee" aria-hidden="true">
-            {["VERSACE", "ZARA", "GUCCI", "PRADA", "Calvin Klein"].map((brand, i) => (
-              <span key={i} className="text-xl md:text-2xl font-bold opacity-80 px-8 whitespace-nowrap">
-                {brand}
-              </span>
+      {/* Brand Marquee — mỗi nửa track lặp nhiều lần để luôn phủ kín màn hình, không còn khoảng trống */}
+      <section className="bg-foreground text-background py-5 overflow-hidden" aria-hidden="true">
+        <div className="flex overflow-hidden">
+          <div className="marquee-track">
+            {[1, 2].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center">
+                {Array(4)
+                  .fill(["VERSACE", "ZARA", "GUCCI", "PRADA", "Calvin Klein", "BURBERRY", "DIOR"])
+                  .flat()
+                  .map((brand, i) => (
+                    <span
+                      key={`${copy}-${i}`}
+                      className="text-lg md:text-2xl font-bold opacity-90 px-6 md:px-10 whitespace-nowrap"
+                    >
+                      {brand}
+                    </span>
+                  ))}
+              </div>
             ))}
           </div>
         </div>

@@ -1,7 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, ChevronDown, X, Sparkles, Flame, Tag } from "lucide-react";
-import { motion } from "framer-motion";
 import ProductCard from "@/components/ProductCard";
 import { products, categories } from "@/data/products";
 
@@ -150,7 +149,7 @@ const Products = () => {
   };
 
   return (
-    <div className="container-shop py-8 animate-fade-in">
+    <div className="container-shop py-8">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
         <span>Home</span>
@@ -312,7 +311,7 @@ const Products = () => {
 
             {/* Price Range */}
             <div className="mb-6">
-              <h4 className="text-sm font-medium mb-3">Khoảng giá (€)</h4>
+              <h4 className="text-sm font-medium mb-3">Khoảng giá (₫)</h4>
               <div className="flex gap-2">
                 <input
                   type="number"
@@ -380,15 +379,11 @@ const Products = () => {
 
           {/* Products */}
           {filteredProducts.length > 0 ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6"
-            >
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
-            </motion.div>
+            </div>
           ) : (
             <div className="text-center py-16">
               <p className="text-muted-foreground">No products found.</p>

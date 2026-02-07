@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Package, ChevronRight, Search, Filter } from "lucide-react";
+import { formatVND } from "@/lib/utils";
 
 interface Order {
   id: string;
@@ -20,28 +21,28 @@ const mockOrders: Order[] = [
     id: "ORD-2024-001",
     date: "2024-01-15",
     status: "delivered",
-    total: 299,
+    total: 7475000,
     items: [
-      { name: "Classic Hoodie", quantity: 1, price: 149, image: "/placeholder.svg" },
-      { name: "Urban Polo", quantity: 1, price: 150, image: "/placeholder.svg" },
+      { name: "Classic Hoodie", quantity: 1, price: 3725000, image: "/placeholder.svg" },
+      { name: "Urban Polo", quantity: 1, price: 3750000, image: "/placeholder.svg" },
     ],
   },
   {
     id: "ORD-2024-002",
     date: "2024-01-20",
     status: "shipped",
-    total: 89,
+    total: 4450000,
     items: [
-      { name: "Minimal T-Shirt", quantity: 2, price: 89, image: "/placeholder.svg" },
+      { name: "Minimal T-Shirt", quantity: 2, price: 2225000, image: "/placeholder.svg" },
     ],
   },
   {
     id: "ORD-2024-003",
     date: "2024-01-25",
     status: "processing",
-    total: 450,
+    total: 11250000,
     items: [
-      { name: "Premium Jacket", quantity: 1, price: 450, image: "/placeholder.svg" },
+      { name: "Premium Jacket", quantity: 1, price: 11250000, image: "/placeholder.svg" },
     ],
   },
 ];
@@ -66,7 +67,7 @@ const Orders = () => {
   });
 
   return (
-    <div className="container-shop py-8 animate-fade-in">
+    <div className="container-shop py-8">
       <Link
         to="/profile"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"
@@ -140,7 +141,7 @@ const Orders = () => {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-semibold text-lg">€ {order.total.toLocaleString()}</p>
+                  <p className="font-semibold text-lg">{formatVND(order.total)}</p>
                   <p className="text-sm text-muted-foreground">
                     {order.items.length} sản phẩm
                   </p>

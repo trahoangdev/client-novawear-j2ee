@@ -93,7 +93,7 @@ const FAQ = () => {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div className="">
       {/* Hero */}
       <div className="bg-secondary py-16">
         <div className="container-shop">

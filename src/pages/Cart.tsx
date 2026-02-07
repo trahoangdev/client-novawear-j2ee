@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Trash2, Minus, Plus } from "lucide-react";
-import { motion } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { useState } from "react";
+import { formatVND } from "@/lib/utils";
 
 const Cart = () => {
   const {
@@ -36,7 +36,7 @@ const Cart = () => {
 
   if (items.length === 0) {
     return (
-      <div className="container-shop py-16 text-center animate-fade-in">
+      <div className="container-shop py-16 text-center">
         <h1 className="text-2xl font-bold mb-4">Your Cart is Empty</h1>
         <p className="text-muted-foreground mb-8">
           Looks like you haven't added anything yet.
@@ -49,7 +49,7 @@ const Cart = () => {
   }
 
   return (
-    <div className="container-shop py-8 animate-fade-in">
+    <div className="container-shop py-8">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
         <Link to="/" className="hover:text-foreground transition-colors flex items-center gap-1">
@@ -87,11 +87,8 @@ const Cart = () => {
           {/* Items */}
           <div className="space-y-4">
             {items.map((item) => (
-              <motion.div
+              <div
                 key={item.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
                 className="flex gap-4 p-4 bg-secondary rounded-xl"
               >
                 <label className="flex items-center">
@@ -112,7 +109,7 @@ const Cart = () => {
                 <div className="flex-1 min-w-0">
                   <h3 className="font-medium mb-1 truncate">{item.name}</h3>
                   <p className="text-sm text-muted-foreground mb-1">
-                    € {item.price.toLocaleString()}
+                    {formatVND(item.price)}
                   </p>
                   {item.selectedSize && (
                     <p className="text-sm text-muted-foreground mb-2">
@@ -143,9 +140,9 @@ const Cart = () => {
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
-                  <p className="font-semibold">€ {(item.price * item.quantity).toLocaleString()}</p>
+                  <p className="font-semibold">{formatVND(item.price * item.quantity)}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -157,7 +154,7 @@ const Cart = () => {
             
             <div className="flex items-center justify-between mb-6">
               <span className="text-muted-foreground">Subtotal</span>
-              <span className="font-semibold text-xl">€ {totalPrice.toLocaleString()}</span>
+              <span className="font-semibold text-xl">{formatVND(totalPrice)}</span>
             </div>
 
             <div className="space-y-3 mb-6">

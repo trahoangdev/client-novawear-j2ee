@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, CreditCard, Truck, Shield, Check } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import { formatVND } from "@/lib/utils";
 
 type Step = "shipping" | "payment" | "review";
 
@@ -69,7 +70,7 @@ const Checkout = () => {
 
   if (selectedCartItems.length === 0) {
     return (
-      <div className="container-shop py-16 text-center animate-fade-in">
+      <div className="container-shop py-16 text-center">
         <h1 className="text-2xl font-bold mb-4">Không có sản phẩm để thanh toán</h1>
         <p className="text-muted-foreground mb-8">Vui lòng chọn sản phẩm từ giỏ hàng</p>
         <Link to="/cart" className="btn-primary inline-block">
@@ -80,7 +81,7 @@ const Checkout = () => {
   }
 
   return (
-    <div className="container-shop py-8 animate-fade-in">
+    <div className="container-shop py-8">
       <Link
         to="/cart"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"
@@ -310,7 +311,7 @@ const Checkout = () => {
                             Số lượng: {item.quantity}
                           </p>
                         </div>
-                        <p className="font-medium">€ {(item.price * item.quantity).toLocaleString()}</p>
+                        <p className="font-medium">{formatVND(item.price * item.quantity)}</p>
                       </div>
                     ))}
                   </div>
@@ -364,17 +365,17 @@ const Checkout = () => {
             <div className="space-y-2 py-4 border-t border-border">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Tạm tính</span>
-                <span>€ {totalPrice.toLocaleString()}</span>
+                <span>{formatVND(totalPrice)}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Phí vận chuyển</span>
-                <span>{shippingFee === 0 ? "Miễn phí" : `€ ${shippingFee}`}</span>
+                <span>{shippingFee === 0 ? "Miễn phí" : formatVND(shippingFee)}</span>
               </div>
             </div>
             
             <div className="flex justify-between pt-4 border-t border-border">
               <span className="font-semibold">Tổng cộng</span>
-              <span className="font-bold text-xl">€ {finalTotal.toLocaleString()}</span>
+              <span className="font-bold text-xl">{formatVND(finalTotal)}</span>
             </div>
             
             <div className="mt-6 space-y-3">
@@ -384,7 +385,7 @@ const Checkout = () => {
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Truck className="w-4 h-4" />
-                <span>Miễn phí ship cho đơn trên €500</span>
+                <span>Miễn phí ship cho đơn trên 500.000 ₫</span>
               </div>
             </div>
           </div>

@@ -40,7 +40,7 @@ const About = () => {
   ];
 
   return (
-    <div className="animate-fade-in">
+    <div className="">
       {/* Hero Section */}
       <div className="bg-secondary py-16 md:py-24">
         <div className="container-shop">

@@ -18,7 +18,7 @@ export const products: Product[] = [
   {
     id: "1",
     name: "Loose Fit Hoodie",
-    price: 24.99,
+    price: 624750,
     category: "Man Fashion",
     categorySlug: "men",
     image: hoodieImg,
@@ -33,7 +33,7 @@ export const products: Product[] = [
   {
     id: "2",
     name: "Leather Bag",
-    price: 150.00,
+    price: 3750000,
     category: "Accessories",
     categorySlug: "brands",
     image: bagImg,
@@ -47,7 +47,7 @@ export const products: Product[] = [
   {
     id: "3",
     name: "Designer Sunglasses",
-    price: 399.00,
+    price: 9975000,
     category: "Accessories",
     categorySlug: "brands",
     image: sunglassesImg,
@@ -61,8 +61,8 @@ export const products: Product[] = [
   {
     id: "4",
     name: "Polo with Contrast Trims",
-    price: 212.00,
-    originalPrice: 242.00,
+    price: 5300000,
+    originalPrice: 6050000,
     category: "Man Fashion",
     categorySlug: "men",
     image: poloImg,
@@ -93,7 +93,7 @@ export const products: Product[] = [
   {
     id: "6",
     name: "Gradient Graphic T-shirt",
-    price: 145.00,
+    price: 3625000,
     category: "Man Fashion",
     categorySlug: "men",
     image: tshirtImg,

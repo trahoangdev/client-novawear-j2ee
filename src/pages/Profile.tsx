@@ -69,7 +69,7 @@ const Profile = () => {
   if (!user) return null;
 
   return (
-    <div className="container-shop py-8 animate-fade-in">
+    <div className="container-shop py-8">
       <Link
         to="/"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"

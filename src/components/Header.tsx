@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { Menu, Search, ShoppingBag, ChevronDown, X, User, LogOut } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { categories } from "@/data/products";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface UserData {
   name: string;
@@ -93,19 +92,13 @@ const Header = () => {
                 <ChevronDown className={`w-4 h-4 transition-transform ${categoriesOpen ? 'rotate-180' : ''}`} />
               </button>
               
-              <AnimatePresence>
-                {categoriesOpen && (
+              {categoriesOpen && (
                   <>
                     <div
                       className="fixed inset-0 z-40"
                       onClick={() => setCategoriesOpen(false)}
                     />
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="absolute left-0 top-full mt-2 w-48 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden"
-                    >
+                    <div className="absolute left-0 top-full mt-2 w-48 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden">
                       <div className="p-1">
                         {categories.map((cat) => (
                           <Link
@@ -127,10 +120,9 @@ const Header = () => {
                           </Link>
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   </>
                 )}
-              </AnimatePresence>
             </div>
 
             {/* New Product Dropdown */}
@@ -146,19 +138,13 @@ const Header = () => {
                 <ChevronDown className={`w-4 h-4 transition-transform ${newProductOpen ? 'rotate-180' : ''}`} />
               </button>
               
-              <AnimatePresence>
-                {newProductOpen && (
+              {newProductOpen && (
                   <>
                     <div
                       className="fixed inset-0 z-40"
                       onClick={() => setNewProductOpen(false)}
                     />
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="absolute left-0 top-full mt-2 w-56 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden"
-                    >
+                    <div className="absolute left-0 top-full mt-2 w-56 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden">
                       <div className="p-1">
                         <Link
                           to="/products?sort=newest"
@@ -189,10 +175,9 @@ const Header = () => {
                           ⭐ Sản phẩm nổi bật
                         </Link>
                       </div>
-                    </motion.div>
+                    </div>
                   </>
                 )}
-              </AnimatePresence>
             </div>
 
             <div className="flex items-center gap-4 border-l border-border pl-4">
@@ -230,19 +215,13 @@ const Header = () => {
                   </div>
                 </button>
                 
-                <AnimatePresence>
-                  {userMenuOpen && (
+                {userMenuOpen && (
                     <>
                       <div
                         className="fixed inset-0 z-40"
                         onClick={() => setUserMenuOpen(false)}
                       />
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        className="absolute right-0 top-full mt-2 w-48 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden"
-                      >
+                      <div className="absolute right-0 top-full mt-2 w-48 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden">
                         <div className="p-3 border-b border-border">
                           <p className="font-medium text-sm truncate">{user.name}</p>
                           <p className="text-xs text-muted-foreground truncate">{user.email}</p>
@@ -272,10 +251,9 @@ const Header = () => {
                             Đăng xuất
                           </button>
                         </div>
-                      </motion.div>
+                      </div>
                     </>
                   )}
-                </AnimatePresence>
               </div>
             ) : (
               <Link
@@ -298,14 +276,8 @@ const Header = () => {
         </div>
 
         {/* Search Bar */}
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-border"
-            >
+        {searchOpen && (
+            <div className="overflow-hidden border-t border-border">
               <form onSubmit={handleSearch} className="py-4">
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -319,29 +291,18 @@ const Header = () => {
                   />
                 </div>
               </form>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
+      {mobileMenuOpen && (
           <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+            <div
               className="fixed inset-0 bg-foreground/20 z-50 md:hidden"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <motion.div
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-background z-50 p-6 md:hidden"
-            >
+            <div className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-background z-50 p-6 md:hidden">
               <div className="flex items-center justify-between mb-8">
                 <Link to="/" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
                   <div className="w-8 h-8 bg-foreground rounded-full flex items-center justify-center">
@@ -372,10 +333,9 @@ const Header = () => {
                   FAQs
                 </Link>
               </nav>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
     </header>
   );
 };

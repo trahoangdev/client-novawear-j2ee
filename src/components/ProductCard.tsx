@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import { Product } from "@/types/product";
-import { motion } from "framer-motion";
+import { formatVND } from "@/lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -9,17 +9,13 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
+    <div>
       <Link to={`/product/${product.id}`} className="product-card block">
         <div className="product-card-image relative">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
           />
           {product.discount && (
             <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-xs px-2 py-1 rounded-full font-medium">
@@ -49,16 +45,16 @@ const ProductCard = ({ product }: ProductCardProps) => {
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-semibold">${product.price.toFixed(2)}</span>
+            <span className="font-semibold">{formatVND(product.price)}</span>
             {product.originalPrice && (
               <span className="text-sm text-muted-foreground line-through">
-                ${product.originalPrice.toFixed(2)}
+                {formatVND(product.originalPrice)}
               </span>
             )}
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Heart, Clock, Package, Truck, Calendar, ChevronUp, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 import { products, reviews } from "@/data/products";
 import StarRating from "@/components/StarRating";
 import RatingBreakdown from "@/components/RatingBreakdown";
 import ProductCard from "@/components/ProductCard";
 import { toast } from "sonner";
+import { formatVND } from "@/lib/utils";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -45,7 +45,7 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <div className="container-shop py-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
@@ -60,10 +60,8 @@ const ProductDetail = () => {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Images */}
           <div className="space-y-4">
-            <motion.div
+            <div
               key={selectedImageIndex}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
               className="aspect-[3/4] bg-secondary rounded-xl overflow-hidden"
             >
               <img
@@ -71,7 +69,7 @@ const ProductDetail = () => {
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
-            </motion.div>
+            </div>
             {product.images && product.images.length > 1 && (
               <div className="flex gap-3">
                 {product.images.map((img, i) => (
@@ -96,7 +94,7 @@ const ProductDetail = () => {
                 {product.category}
               </span>
               <h1 className="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
-              <p className="text-2xl font-semibold">${product.price.toFixed(2)}</p>
+              <p className="text-2xl font-semibold">{formatVND(product.price)}</p>
             </div>
 
             {/* Delivery Timer */}
@@ -152,20 +150,13 @@ const ProductDetail = () => {
                 <span className="font-medium">Description & Fit</span>
                 {descriptionOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </button>
-              <AnimatePresence>
-                {descriptionOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
+              {descriptionOpen && (
+                  <div className="overflow-hidden">
                     <p className="text-sm text-muted-foreground py-3">
                       {product.description}
                     </p>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
 
             {/* Accordion: Shipping */}
@@ -177,14 +168,8 @@ const ProductDetail = () => {
                 <span className="font-medium">Shipping</span>
                 {shippingOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </button>
-              <AnimatePresence>
-                {shippingOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
+              {shippingOpen && (
+                  <div className="overflow-hidden">
                     <div className="grid grid-cols-2 gap-4 py-3">
                       <div className="flex items-start gap-3">
                         <Package className="w-5 h-5 text-muted-foreground mt-0.5" />
@@ -215,9 +200,8 @@ const ProductDetail = () => {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           </div>
         </div>
